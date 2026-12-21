@@ -1,4 +1,4 @@
-# BL2-FXAA-DOF-Fix
+# BL2 FXAA DOF Fix
 
 **Restores depth of field with FXAA on in Borderlands 2 and Borderlands: The Pre-Sequel.**
 
