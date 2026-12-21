@@ -32,9 +32,12 @@ add_executable(vtable_slots tests/vtable_slots.cpp)
 
 if(MSVC)
   # Static runtime, so the ASI needs no Visual C++ redistributable.
-  set_property(TARGET BL2-FXAA-DOF-Fix PROPERTY MSVC_RUNTIME_LIBRARY "MultiThreaded")
+  set_property(TARGET BL2-FXAA-DOF-Fix PROPERTY MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
+  target_compile_definitions(BL2-FXAA-DOF-Fix PRIVATE _CRT_SECURE_NO_WARNINGS)
   target_compile_options(BL2-FXAA-DOF-Fix PRIVATE /W4 /EHs-c- /GR-)
 else()
   target_compile_options(BL2-FXAA-DOF-Fix PRIVATE -Wall -Wextra -fno-exceptions -fno-rtti -ffunction-sections -fdata-sections)
-  target_link_options(BL2-FXAA-DOF-Fix PRIVATE -static -static-libgcc -static-libstdc++ -s -Wl,--gc-sections)
+  # --no-insert-timestamp: identical source gives an identical file, so builds can be compared.
+  target_link_options(BL2-FXAA-DOF-Fix PRIVATE -static -static-libgcc -static-libstdc++ -s -Wl,--gc-sections
+                      -Wl,--no-insert-timestamp)
 endif()

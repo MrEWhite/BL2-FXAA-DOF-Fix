@@ -103,6 +103,16 @@ cmake --build build
 
 The output is `build/BL2-FXAA-DOF-Fix.asi` (`build/Release/BL2-FXAA-DOF-Fix.asi` with Visual Studio).
 
+MinGW builds are reproducible: the same source and compiler give a byte-identical `.asi`.
+
+### Automated builds
+
+GitHub Actions builds every push to `main`, every pull request and every `v*` tag (workflow
+`.github/workflows/build.yml`). The **MinGW** job produces the package (the `.asi` with this README,
+the changelog and the licence) as a downloadable artifact on the run's page. The **Visual Studio**
+job only checks that the Visual Studio build still compiles. Builds can also be started by hand
+from the Actions tab (Run workflow).
+
 ## Tests
 
 `shader_cache_test` runs the patch over every shader in a game's shader cache and checks that

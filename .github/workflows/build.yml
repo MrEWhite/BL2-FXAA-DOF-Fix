@@ -1,0 +1,54 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  # The release build: MinGW-w64, the same toolchain the tested builds were made with.
+  mingw:
+    name: MinGW (release package)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install MinGW-w64 (32-bit)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends g++-mingw-w64-i686-win32 binutils-mingw-w64-i686
+
+      - name: Build
+        run: |
+          cmake -S . -B build -DCMAKE_TOOLCHAIN_FILE=cmake/mingw-i686.cmake -DCMAKE_BUILD_TYPE=Release
+          cmake --build build
+
+      - name: Package
+        id: package
+        run: |
+          version=$(sed -n 's/^#define BL2_FXAA_DOF_FIX_VERSION_STRING "\(.*\)"/\1/p' src/version.h)
+          name="BL2-FXAA-DOF-Fix-${version}-${GITHUB_SHA::7}"
+          mkdir -p package
+          cp build/BL2-FXAA-DOF-Fix.asi README.md CHANGELOG.md LICENSE package/
+          echo "name=${name}" >> "$GITHUB_OUTPUT"
+
+      - name: Upload
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.package.outputs.name }}
+          path: package/
+          if-no-files-found: error
+
+  # Checks that the Visual Studio build described in the README still compiles. Not packaged.
+  msvc:
+    name: Visual Studio (build check)
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build
+        run: |
+          cmake -S . -B build -A Win32
+          cmake --build build --config Release
