@@ -1,6 +1,6 @@
 # BL2 FXAA DOF Fix
 
-**Restores depth of field with FXAA on in Borderlands 2 and Borderlands: The Pre-Sequel.**
+**Fixes FXAA breaking depth of field in Borderlands 2 and The Pre-Sequel.**
 
 **AI disclosure:** this mod (code and documentation) was written with Claude, an AI model made by
 Anthropic, and tested in the game by the author.
