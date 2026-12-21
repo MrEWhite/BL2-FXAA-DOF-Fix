@@ -78,7 +78,7 @@ its bytecode.
 
 - It replaces the game executable's own import of `d3d9.dll!Direct3DCreate9`, so the game's call
   passes through the mod and on to whichever `d3d9.dll` the game would have used anyway. No code in
-  any DLL is modified, and Steam's overlay, which hooks inside Windows' `d3d9.dll`, is unaffected.
+  any DLL is modified.
 - On the returned objects it redirects `IDirect3D9::CreateDevice`, then
   `IDirect3DDevice9::CreatePixelShader`. Every shader except FXAA passes through unchanged.
 
