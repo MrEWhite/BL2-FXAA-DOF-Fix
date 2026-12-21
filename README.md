@@ -5,7 +5,7 @@
 **AI disclosure:** this mod (code and documentation) was written with Claude, an AI model made by
 Anthropic, and tested in the game by the author.
 
-Since the 2019 update (Commander Lilith & the Fight for Sanctuary, and the UHD texture pack), turning
+Since the first 2019 update (The one that added the UHD texture pack), turning
 FXAA on breaks the depth of field: every pixel FXAA smooths skips the blur. The outlines of distant
 objects come back hard, and detailed distant surfaces turn sharp, while their surroundings stay
 blurred. With FXAA off the depth of field looks right, but edges are no longer smoothed.
