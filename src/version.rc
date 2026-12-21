@@ -1,0 +1,31 @@
+// Version information shown in the file's Properties > Details.
+
+#include <winver.h>
+#include "version.h"
+
+VS_VERSION_INFO VERSIONINFO
+FILEVERSION BL2_FXAA_DOF_FIX_VERSION_MAJOR, BL2_FXAA_DOF_FIX_VERSION_MINOR, BL2_FXAA_DOF_FIX_VERSION_PATCH, 0
+PRODUCTVERSION BL2_FXAA_DOF_FIX_VERSION_MAJOR, BL2_FXAA_DOF_FIX_VERSION_MINOR, BL2_FXAA_DOF_FIX_VERSION_PATCH, 0
+FILEFLAGSMASK VS_FFI_FILEFLAGSMASK
+FILEFLAGS 0
+FILEOS VOS_NT_WINDOWS32
+FILETYPE VFT_DLL
+FILESUBTYPE VFT2_UNKNOWN
+BEGIN
+  BLOCK "StringFileInfo"
+  BEGIN
+    BLOCK "040904B0"
+    BEGIN
+      VALUE "FileDescription", "Depth of field fix for FXAA in Borderlands 2 and The Pre-Sequel"
+      VALUE "FileVersion", BL2_FXAA_DOF_FIX_VERSION_STRING
+      VALUE "InternalName", "BL2-FXAA-DOF-Fix"
+      VALUE "OriginalFilename", "BL2-FXAA-DOF-Fix.asi"
+      VALUE "ProductName", "BL2-FXAA-DOF-Fix"
+      VALUE "ProductVersion", BL2_FXAA_DOF_FIX_VERSION_STRING
+    END
+  END
+  BLOCK "VarFileInfo"
+  BEGIN
+    VALUE "Translation", 0x0409, 1200
+  END
+END
